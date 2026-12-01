@@ -1,7 +1,7 @@
 KERN VERIFICATION - 1 DECEMBER 2026
 
 Production build and strict TypeScript: PASS
-Vitest: 9 tests PASS
+Vitest: 12 tests PASS
 Prettier: PASS
 npm audit including dev dependencies: 0 known vulnerabilities
 
@@ -11,3 +11,6 @@ and responsive overflow checks completed. Production console clean in checked fl
 
 Complete evidence and limits: docs/VERIFICATION.md
 Post-deployment checks remain for owner: docs/DEPLOYMENT.md
+
+Review fixes verified: centered dialogs, custom subscriber pricing, mobile cards,
+cohort contrast, invoice labels and setup heading focus. See docs/VERIFICATION.md.

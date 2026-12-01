@@ -22,7 +22,7 @@ import {
   displayDate,
   metrics,
   money,
-  monthlyValue,
+  invoiceValue,
   plans,
   type Plan,
 } from "../lib/data";
@@ -352,6 +352,9 @@ export default function Landing() {
               <div className="radar">
                 <div className="mono green">RENEWAL WATCH</div>
                 <h3>The accounts behind the dates.</h3>
+                <p className="radar-explainer">
+                  Amounts due per billing period · USD
+                </p>
                 {watch.map((s) => (
                   <div className="radar-row" key={s.id}>
                     <Avatar name={s.company} />
@@ -362,7 +365,7 @@ export default function Landing() {
                       </small>
                     </div>
                     <div className="radar-amount">
-                      {money(monthlyValue(s), 2)}
+                      {money(invoiceValue(s), 2)}
                       <small>
                         {s.status === "Past due" ? (
                           <Badge status={s.status} />

@@ -8,7 +8,7 @@ src/
   main.tsx                     React entry, font imports, styles
   lib/data.ts                  Schemas, seed data, calculations, filters, CSV, storage
   lib/store.tsx                Shared state, persistence, theme, feedback
-  lib/data.test.ts              Nine domain and storage tests
+  lib/data.test.ts              Twelve domain and storage tests
   components/UI.tsx            Logo, theme control, badges, avatars, native dialog
   components/SubscriberUI.tsx   Shared statistics, subscriber rows, renewal preview
   components/Analytics.tsx      Lazy chart wrappers and loading state
@@ -40,13 +40,13 @@ Storage keys: `kern:subscribers:v1` and `kern:workspace:v1`. Invalid JSON, malfo
 - Trials, paused and canceled accounts do not contribute to active MRR.
 - Historical chart series, cohort retention and the landing revenue bridge are illustrative seeded history. Editing today's directory does not manufacture a historical event ledger.
 
-Currency is USD throughout this concept. Plan prices are demo constants in `data.ts`. No revenue is collected.
+Currency is USD throughout this concept. Kern workspace prices are demo constants. Customer records use their own plan name and billingAmount per period; legacy saved records without an amount retain their original demo values. invoiceValue represents a full billing-period charge; monthlyValue normalises annual amounts. No revenue is collected.
 
 ## Interface behavior
 
 Search matches company, contact and email; status, plan and billing filters combine. Sorting operates on a copied result set. Pagination shows eight records per page and resets when filters change. CSV export uses the filtered set. Empty results offer a reset action.
 
-Native HTML dialogs supply browser focus containment, Escape handling and a restored opener focus. Inputs have labels and associated error messages. Tables retain their columns in contained horizontal scrolling on narrow screens. A mobile navigation dialog replaces the desktop sidebar. Light/dark preference is shared across the public site and workspace.
+Native HTML dialogs supply browser focus containment, Escape handling and a restored opener focus. Inputs have labels and associated error messages. Subscriber tables become record cards on narrow screens, with visible Edit/Delete actions. Cohort tables retain contained horizontal scrolling. A mobile navigation dialog replaces the desktop sidebar. Light/dark preference is shared across the public site and workspace.
 
 ## What a production version would add
 

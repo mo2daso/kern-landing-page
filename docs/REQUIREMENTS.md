@@ -38,3 +38,5 @@ React + TypeScript satisfies React.js/Next.js choice. Tailwind CSS is installed 
 Additional complete flows: pricing to setup to workspace, renewal watch, retention view, CSV export, browser persistence, empty states and storage error feedback.
 
 GitHub and live deployment URLs must be supplied by the owner after following DEPLOYMENT.md. They have intentionally not been published by the assistant.
+
+Review refinements add mobile subscriber cards, custom customer plan names/billing amounts, centered dialogs, readable cohort text, explicit invoice amounts and step-heading focus. These preserve all original task requirements.

@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { CheckCircle2, ShieldCheck } from "lucide-react";
 import { SiteNav, SiteFooter } from "./Landing";
@@ -15,6 +15,19 @@ export default function GetStarted() {
   const [params] = useSearchParams();
   const { workspace, saveWorkspace, notify } = useStore();
   const [step, setStep] = useState(0);
+  const stepHeading = useRef<HTMLHeadingElement>(null);
+  const firstRender = useRef(true);
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    stepHeading.current?.focus({ preventScroll: true });
+    stepHeading.current?.scrollIntoView({
+      block: "start",
+      behavior: "instant",
+    });
+  }, [step]);
   const [plan, setPlan] = useState<Plan>(
     plans.includes(params.get("plan") as Plan)
       ? (params.get("plan") as Plan)
@@ -82,7 +95,9 @@ export default function GetStarted() {
         <section className="dashboard-panel onboard-form">
           {step === 0 ? (
             <form onSubmit={review} noValidate>
-              <h2>Workspace details</h2>
+              <h2 ref={stepHeading} tabIndex={-1}>
+                Workspace details
+              </h2>
               <p className="form-note">
                 Use sample information, such as alex@studio.example.
               </p>
@@ -151,7 +166,9 @@ export default function GetStarted() {
             </form>
           ) : step === 1 ? (
             <>
-              <h2>Review your workspace</h2>
+              <h2 ref={stepHeading} tabIndex={-1}>
+                Review your workspace
+              </h2>
               <dl className="review-list">
                 <div>
                   <dt>Company</dt>
@@ -196,7 +213,9 @@ export default function GetStarted() {
           ) : (
             <div className="setup-success">
               <CheckCircle2 size={48} />
-              <h2>Welcome to {form.company}.</h2>
+              <h2 ref={stepHeading} tabIndex={-1}>
+                Welcome to {form.company}.
+              </h2>
               <p>
                 Your {plan} demo workspace is configured. Start with sample
                 subscribers, then add or edit fictional records.

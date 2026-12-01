@@ -45,3 +45,11 @@ Rechecked 12-month chart selection, highest-value sorting, previous-page navigat
 This is targeted automated and manual verification, not exhaustive cross-browser, screen-reader, accessibility certification or penetration testing. Reduced-motion overrides were reviewed in CSS; OS-level motion preference emulation was not separately tested. The responsive checks and screenshots were taken in the embedded browser, not on physical devices.
 
 No public deployment was performed. After deployment, verify deep-link refresh, font loading, response headers and core workflows using docs/DEPLOYMENT.md. Actual billing, authentication, notifications and shared storage are outside this mock-data assessment.
+
+## Review fixes — 1 December 2026
+
+The revised production build, strict TypeScript and formatting checks passed. **12 Vitest tests passed**, including custom annual prices, invalid/free-price handling and compatibility with saved legacy records.
+
+Browser checks confirmed centered desktop dialogs; custom plan creation, dynamic plan filtering and refresh persistence; $1,200/year normalising to $100/month; mobile editing to $900/year normalising to $75/month; rejection of extra decimal places; directly reachable mobile Edit/Delete controls; deletion; dark cohort text; and heading focus on forward/back setup steps. At 390px, subscriber cards did not cause document-level horizontal overflow. Captured warning/error logs were empty.
+
+The live-audit report is a historical record of the earlier deployment. Its interface findings are addressed by this revision; actual authentication, payments and shared storage remain roadmap work. Public redeployment must be checked against the pushed revision.

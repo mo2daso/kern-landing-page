@@ -137,9 +137,8 @@ export function CohortGrid() {
                       c.values[i] === undefined
                         ? {}
                         : {
-                            background: `color-mix(in srgb, var(--green) ${Math.max(28, (c.values[i] - 65) * 2.8)}%, var(--panel))`,
-                            color:
-                              c.values[i] > 90 ? "var(--ink)" : "var(--text)",
+                            background: `color-mix(in srgb, #c8ff31 ${Math.max(55, (c.values[i] - 65) * 2.8)}%, #101510)`,
+                            color: "#101509",
                           }
                     }
                   >

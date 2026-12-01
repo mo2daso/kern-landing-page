@@ -1,59 +1,110 @@
 # Kern
 
-A subscriber operations concept built for the SaaS landing page and admin dashboard technical assessment.
+**A subscriber operations workspace for businesses with recurring customers.**
 
-Kern gives a subscription business one place to review subscribers, recurring value, renewal dates and account status. The public landing page leads into a three-step workspace setup and an interactive admin workspace.
+[Live demo](https://kern-landing-page.vercel.app/) · [Admin dashboard](https://kern-landing-page.vercel.app/dashboard)
 
-## Run locally
+Kern combines a SaaS landing page with an interactive administration dashboard. It helps an administrator organise subscribers, review upcoming renewals, identify past-due accounts and understand recurring revenue. The project demonstrates a complete frontend experience using fictional data and browser-local persistence.
 
-Use Node.js 22.12 or newer (tested with Node 26.13.1) and npm.
+## Features
 
-```powershell
-cd "C:\Users\hp\Desktop\Exams\landing page task"
+- Responsive landing page with product preview, features, lifecycle diagram, pricing, illustrative testimonials and FAQ.
+- Three-step workspace setup with plan review and confirmation.
+- Overview cards for MRR, ARR, active subscribers, upcoming renewals and value at risk.
+- Subscriber directory with combined search/status/plan/billing filters, sorting, pagination and CSV export.
+- Validated create/edit/delete workflows, duplicate-email protection and confirmation dialogs.
+- Business-specific customer plan names and billing amounts, separate from Kern's workspace pricing.
+- Desktop data tables and mobile record cards with directly accessible edit/delete actions.
+- Renewal watch with 7/30/90-day windows and past-due accounts.
+- Illustrative historical revenue charts and retention cohorts.
+- Editable profile, saved preferences and consistent light/dark themes.
+- Browser persistence, malformed-data recovery and storage failure feedback.
+
+## Demo scope
+
+The application starts with **24 fictional subscribers**. Each browser keeps its own data; changes survive refresh but are not shared across browsers or devices. Use fictional information when exploring.
+
+Current statistics are calculated from subscriber records. Historical charts and cohort values are explicitly illustrative and do not change when current records are edited. Pricing, testimonials and notification delivery are demonstrative. There is no authentication, shared backend, real payment processing or email service, and workspace plan limits are not enforced.
+
+## Technology
+
+| Area                       | Tools                                |
+| -------------------------- | ------------------------------------ |
+| Interface                  | React 19, TypeScript, React Router 7 |
+| Build and styling          | Vite 8, Tailwind CSS 4, custom CSS   |
+| Charts and icons           | Recharts 3, Lucide React             |
+| Validation and persistence | Zod 4, localStorage                  |
+| Quality                    | Vitest 5, TypeScript, Prettier       |
+| Hosting                    | Vercel                               |
+
+Typography uses Clash Display for display headings, Manrope for the interface and Newsreader for editorial accents. Clash Display loads from Fontshare's official CDN; the other fonts are bundled. Font attribution and licenses are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## Getting started
+
+Requires Node.js 22.12+ and npm.
+
+```bash
+git clone https://github.com/mo2daso/kern-landing-page.git
+cd kern-landing-page
 npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. Development Fast Refresh is disabled for compatibility with the embedded preview browser; refresh after editing source files.
+Open the URL printed by Vite (normally http://127.0.0.1:5180). Fast Refresh is disabled for embedded-browser compatibility; refresh the page after source edits. No environment variables or API keys are required.
 
-```powershell
-npm run build
-npm run preview
-npm test
-npm run typecheck
-npm run format:check
+```bash
+npm test                 # Domain and persistence tests
+npm run typecheck        # Strict TypeScript check
+npm run format:check     # Source formatting
+npm run build            # Production output in dist/
+npm run preview          # Serve the production build locally
 ```
 
-No API keys or environment variables are required. The Clash Display heading font loads from Fontshare's official CDN; Manrope and Newsreader are bundled locally. A system fallback keeps the interface usable if the font CDN is unavailable.
+## Routes
 
-## Explore
+| Route                  | Screen                                           |
+| ---------------------- | ------------------------------------------------ |
+| `/`                    | Public landing page                              |
+| `/get-started`         | Workspace setup and review                       |
+| `/dashboard`           | Overview                                         |
+| `/dashboard/users`     | Subscriber management                            |
+| `/dashboard/renewals`  | Renewal watch                                    |
+| `/dashboard/retention` | Illustrative historical analytics                |
+| `/dashboard/profile`   | Owner and company profile                        |
+| `/dashboard/settings`  | Appearance, preferences and sample-data controls |
 
-- `/`: landing page, interactive product preview, pricing and FAQ.
-- `/get-started`: choose a plan, enter fictional workspace details, review and open the demo.
-- `/dashboard`: overview, live current metrics, illustrative revenue history and renewal queue.
-- `/dashboard/users`: subscriber search, combined filters, sorting, pagination, add/edit/delete and CSV export.
-- `/dashboard/renewals`: 7/30/90-day renewal windows, always including past-due accounts.
-- `/dashboard/retention`: illustrative cohort analysis and historical revenue.
-- `/dashboard/profile`: saved owner and company details.
-- `/dashboard/settings`: saved appearance and notification preferences; restore sample subscriber records.
+## Project structure
 
-Changes persist in localStorage for this browser and origin. Use fictional details. This is a frontend assessment with dummy data: there is no authentication, payment processing, email delivery or shared backend. Historical charts are explicitly illustrative and remain independent of current subscriber edits. Plan limits and notification delivery are not implemented.
+```text
+src/pages/         Public, setup and dashboard screens
+src/components/    Shared interface, subscriber and chart components
+src/lib/           Schemas, calculations, storage, shared state and tests
+src/styles.css     Site foundations
+src/app-styles.css Workspace and responsive styling
+public/            Original SVG logo and public assets
+docs/              Architecture, requirements, verification and deployment notes
+```
 
-## Design and implementation
+A shared context store keeps the preview and dashboard consistent. Validated writes are persisted before React state changes; failed writes leave the previous state intact. Dashboard/setup routes and charts load in separate chunks.
 
-Black and neon green, an original SVG K mark, Clash Display headings, Manrope controls/body copy and Newsreader editorial subheadings. CSS entrance and hover effects respect reduced-motion preferences. React + TypeScript, Vite, Tailwind CSS, React Router, Recharts, Lucide icons, Zod and Vitest.
+## Revenue calculations
 
-The directory uses the assessment's user-management requirement as subscriber management: each record has a contact name/email, company, plan, billing interval, status and relevant dates.
+Each subscriber has a customer plan and a charge per billing period. Annual charges are divided by twelve for monthly comparisons. Active MRR includes only Active accounts; trial, paused, canceled and past-due records are excluded. ARR is active MRR multiplied by twelve. Past-due monthly value is shown separately as risk. Renewal lists display the charge for the complete billing period, with explicit amount labels.
 
-## Handover
+Previously saved demo records without an explicit charge retain their original sample-plan values. Customer pricing does not change the Kern workspace tier.
 
-- [System overview, use cases and technology stack](docs/SYSTEM_OVERVIEW.md)
-- [Architecture and data rules](docs/ARCHITECTURE.md)
-- [Requirement-by-requirement checklist](docs/REQUIREMENTS.md)
-- [Verification report and remaining deployment checks](docs/VERIFICATION.md)
+## Deployment
+
+Import the GitHub repository into Vercel using the **Vite** preset, `npm ci` to install, `npm run build` to build and `dist` as the output directory. The included `vercel.json` configures SPA deep links and response security headers. Details are in [DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
+## Documentation
+
+- [System overview and use cases](docs/SYSTEM_OVERVIEW.md)
+- [Architecture and data model](docs/ARCHITECTURE.md)
+- [Assessment requirements](docs/REQUIREMENTS.md)
+- [Verification](docs/VERIFICATION.md)
 - [Security boundaries](docs/SECURITY.md)
-- [GitHub and Vercel steps](docs/DEPLOYMENT.md)
-- [Third-party fonts and packages](THIRD_PARTY_NOTICES.md)
-- [Work continuity backup](WORK_LOG_BACKUP.txt)
 
-The source is ready for your own GitHub push and Vercel deployment. No remote repository or public deployment was created as part of this handover.
+## Future development
+
+Production capabilities would include authenticated company workspaces, a database and event history, billing-data integrations, automated follow-up and team permissions. These are roadmap items, not existing services in the demo.

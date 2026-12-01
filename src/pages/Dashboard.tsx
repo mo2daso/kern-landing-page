@@ -42,6 +42,7 @@ import {
   metrics,
   money,
   monthlyValue,
+  invoiceValue,
   plans,
   statuses,
   subscriberCsv,
@@ -180,19 +181,22 @@ function SubscriberForm({
 }) {
   const { subscribers, saveSubscribers, notify } = useStore();
   const [values, setValues] = useState<SubscriberInput>(
-    existing || {
-      company: "",
-      name: "",
-      email: "",
-      plan: "Grow",
-      status: "Active",
-      interval: "Monthly",
-      joined: today(),
-      renewal: daysFrom(today(), 30),
-    },
+    existing
+      ? { ...existing, billingAmount: invoiceValue(existing) }
+      : {
+          company: "",
+          name: "",
+          email: "",
+          plan: "Grow",
+          billingAmount: 49,
+          status: "Active",
+          interval: "Monthly",
+          joined: today(),
+          renewal: daysFrom(today(), 30),
+        },
   );
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const update = (key: keyof SubscriberInput, value: string) =>
+  const update = (key: keyof SubscriberInput, value: string | number) =>
     setValues((v) => ({ ...v, [key]: value }));
   function submit(e: FormEvent) {
     e.preventDefault();
@@ -220,7 +224,8 @@ function SubscriberForm({
       onClose={close}
     >
       <p className="form-note">
-        Sample records only. No payment is collected or changed.
+        All fields are required. Use the customer’s plan and actual charge per
+        billing period. No payment is collected.
       </p>
       <form onSubmit={submit} noValidate>
         <div className="form-grid">
@@ -256,15 +261,44 @@ function SubscriberForm({
               required
             />
           </Field>
-          <Field label="Plan" error={errors.plan}>
-            <select
+          <Field label="Customer plan" error={errors.plan}>
+            <input
               value={values.plan}
+              maxLength={60}
+              list="customer-plan-options"
+              required
               onChange={(e) => update("plan", e.target.value)}
-            >
-              {plans.map((p) => (
-                <option key={p}>{p}</option>
-              ))}
-            </select>
+            />
+          </Field>
+          <datalist id="customer-plan-options">
+            {Array.from(
+              new Set([...plans, ...subscribers.map((s) => s.plan)]),
+            ).map((p) => (
+              <option key={p} value={p} />
+            ))}
+          </datalist>
+          <Field
+            label={`Charge per ${values.interval === "Annual" ? "year" : "month"} (USD)`}
+            error={errors.billingAmount}
+          >
+            <input
+              type="number"
+              min="0"
+              max="1000000"
+              step="0.01"
+              required
+              value={
+                Number.isFinite(values.billingAmount)
+                  ? values.billingAmount
+                  : ""
+              }
+              onChange={(e) =>
+                update(
+                  "billingAmount",
+                  e.target.value === "" ? NaN : Number(e.target.value),
+                )
+              }
+            />
           </Field>
           <Field label="Lifecycle status" error={errors.status}>
             <select
@@ -407,9 +441,11 @@ function Subscribers() {
             onChange={(e) => setFilter("plan", e.target.value)}
           >
             <option value="">All plans</option>
-            {plans.map((p) => (
-              <option key={p}>{p}</option>
-            ))}
+            {Array.from(new Set([...plans, ...subscribers.map((s) => s.plan)]))
+              .sort()
+              .map((p) => (
+                <option key={p}>{p}</option>
+              ))}
           </select>
           <select
             aria-label="Filter by billing interval"
@@ -462,6 +498,7 @@ function Subscribers() {
                   onClick={() => setEditing(s)}
                 >
                   <Pencil size={15} />
+                  <span className="mobile-action-label">Edit</span>
                 </button>
                 <button
                   className="icon-button danger"
@@ -469,6 +506,7 @@ function Subscribers() {
                   onClick={() => setDeleting(s)}
                 >
                   <Trash2 size={15} />
+                  <span className="mobile-action-label">Delete</span>
                 </button>
               </>
             )}

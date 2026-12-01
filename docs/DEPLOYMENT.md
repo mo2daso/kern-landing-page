@@ -1,67 +1,46 @@
-# Push to GitHub and deploy on Vercel
+# Deployment
 
-Publish only the `landing page task` project folder, not the parent Exams folder or personal documents. No secrets or environment variables are needed.
+Kern is a static Vite single-page application. No API keys or environment variables are required.
 
-## 1. Final local check
+## Local verification
 
-```powershell
-cd "C:\Users\hp\Desktop\Exams\landing page task"
+```bash
 npm ci
 npm test
 npm run build
 npm run preview
 ```
 
-Open the preview URL, add/edit/delete a fictional subscriber and refresh. Stop the preview with Ctrl+C when done.
+## GitHub Desktop
 
-## 2. Publish with GitHub Desktop
+Add the project directory through File → Add local repository. If the directory is not already a Git repository, initialise it once with `git init` from that directory. Review Changes, enter a commit summary and commit. For a new remote, choose Publish repository; for an existing remote, choose Push origin. Publish only this project, not a parent folder containing unrelated files.
 
-The project currently has no local Git repository. Initialise it once in PowerShell; everything after this can be done in GitHub Desktop. This command creates only local Git metadata, not a remote repository or deployment.
+The .gitignore excludes dependencies, build output, environment files, internal design working files and personal preparation/continuity notes. The repository root should contain package.json, src and public.
 
-```powershell
-cd "C:\Users\hp\Desktop\Exams\landing page task"
-git init
-```
+## Vercel
 
-1. Open GitHub Desktop and sign in to your account.
-2. Choose **File → Add local repository**.
-3. Select exactly `C:\Users\hp\Desktop\Exams\landing page task`, then **Add repository**. Do not select the parent Exams folder.
-4. Inspect the **Changes** list. It should contain the source, public assets, package files, configuration and project docs. It should exclude `node_modules`, `dist`, `.superdesign`, `.env` and `INTERVIEW_PREP_PRIVATE.md` through .gitignore.
-5. In Summary, enter `Build Kern landing page and subscriber dashboard`, then click **Commit to [your branch]**. If GitHub Desktop already created an initial commit, commit only the remaining changes.
-6. Click **Publish repository**. Use a repository name such as `kern-assessment`.
-7. For straightforward reviewer access, uncheck **Keep this code private**, unless the company specifically requested a private repository. If private, arrange reviewer access.
-8. Click **Publish Repository**, then **Repository → View on GitHub**. Confirm package.json and src appear at the repository root.
-9. Copy the repository URL for submission. There is no need to create a separate empty repository on the GitHub website first when using Desktop's Publish action.
+Import the GitHub repository and use:
 
-For later updates: review Changes → write a summary → Commit → Push origin. Vercel will build new commits automatically when the repository integration is enabled.
+| Setting               | Value                                                    |
+| --------------------- | -------------------------------------------------------- |
+| Framework             | Vite                                                     |
+| Root                  | Repository root, or exact app subdirectory in a monorepo |
+| Install command       | npm ci                                                   |
+| Build command         | npm run build                                            |
+| Output                | dist                                                     |
+| Node                  | Supported Node 22.12+ release                            |
+| Environment variables | None                                                     |
 
-If Desktop says the path is not a Git repository, confirm that the one-time git init ran inside the exact project folder. Do not accidentally create a new empty project folder and publish that instead.
+The vercel.json SPA rewrite permits direct dashboard links. The same configuration supplies security headers and allowlists the official Fontshare stylesheet/font hosts. Repository-integrated deployments can rebuild automatically after pushes to the production branch.
 
-## 3. Import in Vercel
+## Post-deployment checks
 
-1. Sign in to Vercel and import your GitHub repository.
-2. Framework preset: **Vite**.
-3. Root directory: repository root if you pushed this project as its own repository. If you deliberately pushed a larger repository, select the exact app subdirectory.
-4. Install command: `npm ci`.
-5. Build command: `npm run build`.
-6. Output directory: `dist`.
-7. Select a supported Node version **22.12+** (for example Node 24). No environment variables are needed.
-8. Deploy and copy the resulting URL.
+1. Open the landing page and /dashboard/users directly, then refresh.
+2. Confirm fonts, icons, charts and the browser console.
+3. Add, edit and remove a fictional subscriber; verify custom prices, filters and persistence.
+4. Check phone cards, navigation, theme, setup and CSV export.
+5. Inspect response headers for the configured security policy.
 
-The included `vercel.json` uses Vercel's documented SPA rewrite so direct dashboard routes return the app. It also supplies security headers. Clash Display loads from the official Fontshare API/CDN; the remaining fonts are included in the build.
+Local data belongs to each browser/origin and does not migrate automatically to a new deployment domain. Use fictional data only.
 
-## 4. Verify the public deployment
-
-- Load `/` and `/dashboard/users` directly, then refresh each.
-- Confirm headings load, SVG logo appears, chart renders and there are no browser console errors.
-- Check phone width, mobile navigation, table scrolling and light/dark appearance.
-- Add/edit/delete a fictional record; confirm refresh persistence.
-- Test setup, pricing toggle, FAQ, filters and CSV export.
-- Inspect response headers in browser DevTools for the configured security headers.
-- Check once in a fresh browser profile: local development data is not transferred to the deployed origin.
-
-## 5. Submit
-
-Send the repository URL and the live deployment URL through the company's requested submission channel. Include `/dashboard` as a direct demo entry if useful. Explain that it is a frontend mock-data assessment with browser-local persistence.
-
-Official references: [Vercel Vite guide](https://vercel.com/docs/frameworks/frontend/vite), [GitHub Desktop: add local repository](https://docs.github.com/en/desktop/adding-and-cloning-repositories/adding-a-repository-from-your-local-computer-to-github-desktop?platform=windows) and [GitHub Desktop: publish repository](https://docs.github.com/en/desktop/overview/creating-your-first-repository-using-github-desktop).
+References: [Vercel Vite guide](https://vercel.com/docs/frameworks/frontend/vite) and [GitHub Desktop](https://docs.github.com/en/desktop/overview/creating-your-first-repository-using-github-desktop).

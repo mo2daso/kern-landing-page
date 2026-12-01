@@ -33,12 +33,29 @@ export const subscriberInput = z
       .trim()
       .min(2, "Enter a company or account name")
       .max(100),
-    plan: z.enum(plans),
+    plan: z.string().trim().min(2, "Enter a plan name").max(60),
+    billingAmount: z
+      .number({ error: "Enter a valid billing amount" })
+      .finite()
+      .min(0, "Amount cannot be negative")
+      .max(1000000, "Amount is too large")
+      .refine(
+        (v) => Math.abs(v * 100 - Math.round(v * 100)) < 0.000001,
+        "Use at most two decimal places",
+      )
+      .optional(),
     status: z.enum(statuses),
     interval: z.enum(intervals),
     renewal: validDate,
     joined: validDate,
   })
+  .refine(
+    (v) => v.billingAmount !== undefined || plans.includes(v.plan as Plan),
+    {
+      message: "Enter a billing amount for this plan",
+      path: ["billingAmount"],
+    },
+  )
   .refine((v) => v.renewal >= v.joined, {
     message: "Renewal cannot be before the signup date",
     path: ["renewal"],
@@ -68,10 +85,21 @@ export const annualPrices: Record<Plan, number> = {
   Grow: 470.4,
   Scale: 950.4,
 };
-export function monthlyValue(s: Pick<Subscriber, "plan" | "interval">) {
+// Customer prices are independent of Kern workspace pricing. Missing amounts
+// support records saved by the original demo version.
+export function invoiceValue(
+  s: Pick<Subscriber, "plan" | "interval" | "billingAmount">,
+) {
+  if (s.billingAmount !== undefined) return s.billingAmount;
+  const legacyPlan = plans.includes(s.plan as Plan) ? (s.plan as Plan) : "Grow";
   return s.interval === "Annual"
-    ? annualPrices[s.plan] / 12
-    : monthlyPrices[s.plan];
+    ? annualPrices[legacyPlan]
+    : monthlyPrices[legacyPlan];
+}
+export function monthlyValue(
+  s: Pick<Subscriber, "plan" | "interval" | "billingAmount">,
+) {
+  return invoiceValue(s) / (s.interval === "Annual" ? 12 : 1);
 }
 export function money(n: number, digits = 0) {
   return new Intl.NumberFormat("en-US", {
@@ -136,6 +164,8 @@ export function seedSubscribers(date = today()): Subscriber[] {
     company,
     email: "team@" + company.toLowerCase().replace(/[^a-z]/g, "") + ".example",
     plan: plans[i % 3],
+    billingAmount:
+      i % 4 === 0 ? annualPrices[plans[i % 3]] : monthlyPrices[plans[i % 3]],
     interval: i % 4 === 0 ? "Annual" : "Monthly",
     status: (i % 9 === 2
       ? "Past due"

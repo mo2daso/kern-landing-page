@@ -3,6 +3,7 @@ import {
   seedSubscribers,
   metrics,
   monthlyValue,
+  invoiceValue,
   filterSubscribers,
   upsertSubscriber,
   validateSubscriber,
@@ -24,6 +25,43 @@ const base = {
   renewal: "2026-12-01",
 };
 describe("subscriber operations", () => {
+  it("uses a business-defined plan and invoice amount independently of workspace prices", () => {
+    const custom = upsertSubscriber(
+      [],
+      { ...base, plan: "Annual coaching", billingAmount: 1200 },
+      undefined,
+      () => "custom",
+    )[0];
+    expect(invoiceValue(custom)).toBe(1200);
+    expect(monthlyValue(custom)).toBe(100);
+    expect(metrics([custom], "2026-12-01").arr).toBe(1200);
+    expect(
+      filterSubscribers([custom], {
+        search: "",
+        plan: "Annual coaching",
+        status: "",
+        interval: "",
+        sort: "name",
+      }),
+    ).toHaveLength(1);
+  });
+  it("validates custom billing amounts and preserves free plans", () => {
+    for (const billingAmount of [-1, NaN, Infinity, 1000001, 10.005])
+      expect(validateSubscriber({ ...base, billingAmount }, []).ok).toBe(false);
+    expect(
+      validateSubscriber({ ...base, plan: "Custom", billingAmount: 0 }, []).ok,
+    ).toBe(true);
+    expect(validateSubscriber({ ...base, plan: "Custom" }, []).ok).toBe(false);
+  });
+  it("keeps legacy saved subscription amounts compatible", () => {
+    expect(
+      invoiceValue(base as Parameters<typeof invoiceValue>[0]),
+    ).toBeCloseTo(470.4);
+    expect(
+      monthlyValue(base as Parameters<typeof monthlyValue>[0]),
+    ).toBeCloseTo(39.2);
+  });
+
   it("rejects duplicate identities in stored records", () => {
     const seed = seedSubscribers("2026-12-01");
     expect(storedSubscribersSchema.safeParse(seed).success).toBe(true);

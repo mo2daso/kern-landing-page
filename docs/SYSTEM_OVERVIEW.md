@@ -44,7 +44,7 @@ The public site has a direct demo entry as well, so a reviewer can explore witho
 
 ### Add and maintain a subscriber
 
-Open Subscribers, choose Add subscriber and enter the company, contact, email, plan, status, billing interval, signup date and renewal/trial-end date. Validation checks field lengths, email syntax, real calendar dates and renewal order. Emails must be unique without regard to letter case. A successful save updates the directory and current statistics. Editing replaces that record; deletion asks for confirmation.
+Open Subscribers, choose Add subscriber and enter the company, contact, email, customer plan, charge per billing period, status, billing interval, signup date and renewal/trial-end date. Validation checks field lengths, email syntax, real calendar dates and renewal order. Emails must be unique without regard to letter case. A successful save updates the directory and current statistics. Editing replaces that record; deletion asks for confirmation.
 
 ### Find a specific group
 
@@ -95,3 +95,7 @@ The supplied brief permits dummy data and asks for a React/Next frontend; this i
 A production service would require an authenticated backend, tenant-level permissions, a database, an event ledger for real history, billing integration and actual notification delivery. Those are future product work, not hidden features in this demo.
 
 GitHub source plus a working Vercel URL meets the stated submission format. Public hosting checks remain until the owner deploys. See [DEPLOYMENT.md](DEPLOYMENT.md).
+
+## Interface refinements
+
+Customer plan names and charges are independent of Kern workspace pricing. Subscriber tables become cards on phones, retention cells use dark text over a controlled green range, dialogs are centered and setup transitions focus the current step heading. Renewal lists identify amounts as full billing-period charges.

@@ -778,6 +778,9 @@ html[data-theme="light"] input[type="date"] {
   margin: 0;
 }
 .modal {
+  position: fixed;
+  inset: 0;
+  margin: auto;
   color: var(--text);
   background: var(--panel);
   border: 1px solid var(--line);
@@ -1446,4 +1449,100 @@ html[data-theme="light"] input[type="date"] {
   border: 1px solid var(--line);
   border-radius: 7px;
   background: var(--panel);
+}
+
+/* Reviewed interaction and mobile refinements. */
+.radar-explainer,
+.renewal-value-note {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 8px 0 16px;
+}
+.onboard-form h2 {
+  scroll-margin-top: 110px;
+}
+.onboard-form h2:focus {
+  outline: none;
+}
+.subscriber-cards {
+  display: none;
+}
+@media (max-width: 640px) {
+  .subscriber-desktop-table {
+    display: none;
+  }
+  .subscriber-cards {
+    display: grid;
+    gap: 12px;
+  }
+  .subscriber-card {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px;
+    background: var(--panel);
+    min-width: 0;
+  }
+  .subscriber-card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .subscriber-card .subscriber-cell {
+    min-width: 0;
+  }
+  .subscriber-card .subscriber-cell strong {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .subscriber-card-email {
+    color: var(--muted);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+    margin: 12px 0;
+  }
+  .subscriber-card dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .subscriber-card dt {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .subscriber-card dd {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+  .subscriber-card-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    border-top: 1px solid var(--line);
+    margin-top: 16px;
+    padding-top: 12px;
+  }
+  .subscriber-card-actions .icon-button {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+.mobile-action-label {
+  display: none;
+}
+@media (max-width: 640px) {
+  .subscriber-card-actions .icon-button {
+    display: inline-flex;
+    width: auto;
+    min-height: 44px;
+    padding: 0 14px;
+    gap: 8px;
+  }
+  .subscriber-card-actions .mobile-action-label {
+    display: inline;
+    font-size: 13px;
+  }
 }
