@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.superdesign/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+coverage/
+.vercel/
+*.tsbuildinfo
+
+# Personal assessment revision notes
+/INTERVIEW_PREP_PRIVATE.md

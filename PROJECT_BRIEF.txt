@@ -1,0 +1,40 @@
+KERN - PRODUCT AND ASSESSMENT BRIEF
+
+PURPOSE
+A SaaS company administrator can understand subscriber health, manage subscriber
+records and review recurring revenue from one clean workspace.
+The public landing page markets Kern; the admin demo shows an example company using it.
+
+DATA BOUNDARY
+All records, financial figures and quotes are fictional demonstration content.
+Subscriber records include name, email, company, plan, billing interval, lifecycle
+status, joined date and next renewal date. No card data, passwords or real payments.
+Do not represent frontend controls as enforceable authorization.
+
+LANDING REQUIREMENTS
+Modern logo/navbar; hero and CTA; actual product-preview components; feature icons;
+how it works; three plans with billing toggle; illustrative testimonials; FAQ; footer.
+Responsive nav and layouts. CTA enters demo. No dead links or nonfunctional buttons.
+
+DASHBOARD REQUIREMENTS
+Overview and meaningful stats; period-selectable revenue chart; subscriber table;
+search, status/plan filters, sorting and pagination; validated add/edit forms;
+delete confirmation; profile and settings pages; sidebar and mobile drawer.
+User changes persist locally across reloads; restore-demo-data control is provided.
+
+METRIC DEFINITIONS
+MRR: active subscriber monthly price; annual prices normalized by dividing by 12.
+ARR: 12 * MRR. Trials are not paid MRR. Canceled users are not active paid subscribers.
+Historical chart uses separately seeded historical events; do not imply that editing
+a current user rewrites historical transactions. Document period behavior clearly.
+Any growth percentage needs a meaningful baseline; avoid random metrics.
+
+QUALITY BAR
+Original bright minimal design; distinctive intro with immediately visible content;
+reduced-motion support; no scroll hijacking; accessible text, labels and focus states.
+Clean component boundaries and predictable state. No unnecessary backend or real billing.
+
+DELIVERY
+Source and lockfile; setup/readme; requirement coverage; testing/security report;
+technical walkthrough; GitHub and deployment steps for the user.
+Do NOT push, publish, create a remote repository or deploy on the user's behalf.

@@ -1,0 +1,10 @@
+KERN REQUIREMENTS - COMPLETE IMPLEMENTATION
+Updated 1 December 2026
+
+See docs/REQUIREMENTS.md for the complete requirement-to-feature matrix.
+Landing page, dashboard overview, stats, revenue chart, subscriber CRUD, search/
+filters, profile/settings, navigation and responsive layouts are implemented.
+Extra flows: workspace setup, renewal watch, retention, CSV, local persistence.
+
+Owner action: push GitHub and deploy Vercel using docs/DEPLOYMENT.md.
+No public deployment has been performed.

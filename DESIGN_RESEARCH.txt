@@ -1,0 +1,60 @@
+KERN - DESIGN RESEARCH AND DECISIONS
+Updated 1 December 2026
+
+USER DIRECTION
+Black/neon green, dark mode, more character in type, original logo, useful motion.
+Earlier white/orange hero rejected. Preserve the product concept, replace visual system.
+
+PRIMARY DESIGN REFERENCES
+Linear: https://linear.app/
+Principle: product-specific UI explains the product; coherent typography and hierarchy.
+Do not copy Linear's brand, layouts or claims.
+
+Stripe Billing: https://stripe.com/billing
+Principle: show actual recurring-billing concepts and clear user workflows.
+No Stripe integration is claimed or implemented in this frontend assessment.
+
+ChartMogul:
+https://help.chartmogul.com/article/161-cohort-analysis
+https://chartmogul.com/accurate-revenue-metrics/
+Principle: cohorts group subscribers by initial subscription interval; future intervals
+stay blank. Separate new, expansion, contraction and churn revenue movements.
+Use documented metric definitions, not random decorative graphs.
+
+DESIGNER COMMENTARY
+Claudia Vaduvescu: The Next Default
+https://www.claudiavaduvescu.com/en/articles/the-next-default
+Independent design essay, not a universal empirical quality standard.
+Useful observation: a checklist of anti-AI aesthetics can become another template.
+Our response: own a consistent mark, product-specific content, clear interaction states
+and meaningful composition. Color and font changes alone are insufficient.
+
+AVOID
+Vague promises, fake customer logos, invented customer claims, gradient-filled slogans,
+identical card rows for every section, endless floating elements, fake loading delays,
+overly small low-contrast UI text, stock dashboard screenshots, nonfunctional CTAs.
+
+TYPOGRAPHY
+Clash Display for large headings and wordmark; Manrope for body/UI/buttons;
+Newsreader for editorial feature subheadings and testimonial quotations.
+Sources: https://www.fontshare.com/fonts/clash-display
+https://fonts.google.com/specimen/Manrope
+https://fonts.google.com/specimen/Newsreader
+https://design.google/library/choosing-web-fonts-beginners-guide
+Clash Display is requested from the official Fontshare CDN. OFL notices for
+Manrope and Newsreader are included in licenses/. Pairing follows the principle
+of a distinctive display face with a calmer readable interface face; this exact
+pairing is our design choice, not a claimed expert endorsement.
+
+IDENTITY
+Original hand-authored vector K mark in public/kern-symbol.svg.
+Black #080A09; acid green #C8FF31; neutral raised surfaces and readable off-white text.
+No AI raster logo: SVG is clearer, lighter and editable for a small interface mark.
+
+MOTION
+Masked hero text entry, short line drawing, chart stroke draw, concise state transitions.
+All must respect reduced-motion preference. Content must remain usable without motion.
+
+LIMITATIONS
+Pinterest direct search and indexed pins unavailable; no specific Pinterest pin reviewed.
+React implementation is complete. See docs/VERIFICATION.md for actual checks.

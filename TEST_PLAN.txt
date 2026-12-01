@@ -1,0 +1,8 @@
+KERN TEST PLAN
+
+Automated: npm test; npm run typecheck; npm run build; npm run format:check; npm audit.
+Browser: setup, CRUD, duplicates/invalid input, filters, pagination, CSV,
+renewal windows, retention, profile/settings persistence, responsive navigation,
+theme, keyboard dialog handling and console errors.
+Results and limits: docs/VERIFICATION.md.
+Deployment-only checks: docs/DEPLOYMENT.md, section 4.

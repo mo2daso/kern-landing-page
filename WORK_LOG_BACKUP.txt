@@ -1,0 +1,79 @@
+KERN - AUTHORITATIVE CONTINUITY BACKUP
+Updated 1 December 2026
+
+PROJECT
+C:\Users\hp\Desktop\Exams\landing page task
+SaaS landing page and responsive admin dashboard assessment for Qubit Dynamics.
+Deadline provided by owner: 2 December 2026, noon.
+
+STATUS
+Implementation, source formatting, documentation and targeted local verification complete.
+Owner will create/push GitHub repository and deploy Vercel. Do not publish automatically.
+No remote repository or public deployment created.
+
+DESIGN
+User approved black/neon green palette and display headings.
+Clash Display headings/wordmark; Manrope UI, buttons and body; Newsreader editorial
+subheadings and quotes. Original SVG K logo. CSS motion with reduced-motion overrides.
+No full-green background section. Consistent dark/light themes, borders and shadows.
+Clash Display uses official Fontshare CDN; font files are not redistributed in source.
+
+FEATURES
+All landing requirements: navigation, hero/CTAs, functional product preview, features,
+how it works, three pricing plans, illustrative testimonials, FAQ, footer.
+Dashboard: overview, stats, chart, subscriber/user management, search/filter/sort/
+pagination, add/edit/delete, profile/settings, sidebar/mobile navigation.
+Extras: three-step setup, renewal windows, retention, CSV, local persistence and reset.
+
+ARCHITECTURE
+React + TS + Vite + Tailwind; shared store and reusable UI/data/chart components.
+See README.md and docs/ARCHITECTURE.md. Storage keys kern:subscribers:v1 and
+kern:workspace:v1. Use fictional data. No auth, backend, payment or notification delivery.
+Charts/cohorts are explicitly illustrative history, not reconstructed from directory edits.
+
+VERIFICATION
+npm run build: passed, including strict TypeScript.
+npm test: 9 passed. npm run format:check: passed.
+npm audit: 0 known vulnerabilities including dev dependencies.
+Browser checked setup, CRUD, duplicates/date/form validation, persistence, literal HTML
+text rendering, combined filters, pagination, CSV, renewal/retention, profile/settings,
+themes, Escape/mobile dialogs and desktop/phone overflow.
+Production console clean during checked workflows. See docs/VERIFICATION.md for limits.
+Earlier embedded dev preview cache failed React Refresh on port 5173; fresh 5180
+session renders correctly with Fast Refresh disabled. Refresh manually during editing.
+
+RUN
+npm ci
+npm run dev                (configured port 5180)
+npm test
+npm run build
+npm run preview -- --port 4179
+
+LOCAL PREVIEW
+Production preview http://127.0.0.1:4179/ is left running for review (exec session 69301).
+Temporary prototype/dev servers should be stopped; restart using commands above.
+Fictional browser workspace Northline Demo / Alex QA remains; temp QA subscriber deleted.
+
+HANDOVER
+README.md
+THIRD_PARTY_NOTICES.md + licenses/
+docs/ARCHITECTURE.md, REQUIREMENTS.md, VERIFICATION.md, SECURITY.md, DEPLOYMENT.md
+Requirement and verification .txt pointers are current.
+Deployment instructions cover user-owned GitHub push, Vercel Vite preset, npm ci,
+npm run build, dist, SPA rewrites, security headers and post-deployment checks.
+
+DESIGN WORKING FILES
+.superdesign is gitignored. Production src is authoritative.
+Project ID 57614d78-9e1a-4768-9198-43d08f77e7ba
+Draft 8d427a83-0776-4047-ab49-704d93bc81b3, version 3
+https://p.superdesign.dev/draft/8d427a83-0776-4047-ab49-704d93bc81b3
+Do not mistake the older prototype for the completed React implementation.
+
+HANDOVER DOCUMENT ADDITION
+Created docs/SYSTEM_OVERVIEW.md (purpose, actors, use cases, workflows, stack).
+Created INTERVIEW_PREP_PRIVATE.md (sources, build choices, requirement mapping,
+code walkthrough, technical Q&A and demo script), ignored by Git.
+DEPLOYMENT.md now uses GitHub Desktop, with a one-time local git init command.
+No git init, commit, push or deployment has been performed by the assistant.
+Additional browser checks passed: 12-month chart, value sort, previous page, FAQ,
+renewal preference persistence and cancel/confirm sample restore.
